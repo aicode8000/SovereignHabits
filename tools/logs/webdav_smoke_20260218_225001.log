@@ -1,0 +1,21 @@
+
+org.isoron.uhabits.webdav.WebDavSettingsSmokeTest:
+Error in webdavSettingsFlowDoesNotCrash(org.isoron.uhabits.webdav.WebDavSettingsSmokeTest):
+java.lang.IllegalArgumentException: Preference not found: Nextcloud WebDAV
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.clickPreference(WebDavSettingsSmokeTest.kt:137)
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.openWebDavSettings(WebDavSettingsSmokeTest.kt:114)
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.webdavSettingsFlowDoesNotCrash(WebDavSettingsSmokeTest.kt:66)
+
+
+Time: 16.324
+There was 1 failure:
+1) webdavSettingsFlowDoesNotCrash(org.isoron.uhabits.webdav.WebDavSettingsSmokeTest)
+java.lang.IllegalArgumentException: Preference not found: Nextcloud WebDAV
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.clickPreference(WebDavSettingsSmokeTest.kt:137)
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.openWebDavSettings(WebDavSettingsSmokeTest.kt:114)
+	at org.isoron.uhabits.webdav.WebDavSettingsSmokeTest.webdavSettingsFlowDoesNotCrash(WebDavSettingsSmokeTest.kt:66)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

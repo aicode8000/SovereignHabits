@@ -95,10 +95,7 @@ dependencies {
     implementation(libs.jsr305)
     implementation(libs.dagger)
     implementation(libs.guava)
-    implementation(libs.ktor.client.android)
-    implementation(libs.ktor.client.core)
-    implementation(libs.ktor.client.jackson)
-    implementation(libs.ktor.client.json)
+    implementation(libs.okhttp)
     implementation(libs.kotlin.stdlib.jdk8)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
@@ -114,4 +111,14 @@ dependencies {
 
     androidTestImplementation(libs.bundles.androidTest)
     testImplementation(libs.bundles.test)
+    testImplementation(libs.okhttp)
+}
+
+tasks.register<Test>("webdavIntegrationTest") {
+    description = "Runs the WebDAV JVM integration test. Uses WEBDAV_URL/WEBDAV_USER/WEBDAV_PASS if set."
+    group = "verification"
+    useJUnit()
+    include("**/WebDavJvmIntegrationTest.class")
+    testClassesDirs = files("$buildDir/classes/kotlin/test", "$buildDir/classes/java/test")
+    classpath = sourceSets["test"].runtimeClasspath
 }

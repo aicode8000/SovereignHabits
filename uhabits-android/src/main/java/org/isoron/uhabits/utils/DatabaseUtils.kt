@@ -88,6 +88,14 @@ object DatabaseUtils {
         return file.uri.toString()
     }
 
+    @JvmStatic
+    @Throws(IOException::class)
+    fun restoreDatabaseFromFile(context: Context, source: File) {
+        val db = getDatabaseFile(context)
+        if (db.exists()) db.delete()
+        source.copyTo(db, overwrite = true)
+    }
+
     fun openDatabase(): SQLiteDatabase {
         checkNotNull(opener)
         return opener!!.writableDatabase

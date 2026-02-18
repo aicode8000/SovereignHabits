@@ -218,6 +218,10 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".webdav.WebDavSyncReceiver"
+            android:exported="false" />
+
         <receiver android:name=".receivers.WidgetReceiver"
             android:exported="true"
             android:permission="false">

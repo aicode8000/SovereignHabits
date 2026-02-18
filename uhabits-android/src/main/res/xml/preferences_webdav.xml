@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2016-2025 Álinson Santos Xavier <git@axavier.org>
+  ~
+  ~ This file is part of Loop Habit Tracker.
+  ~
+  ~ Loop Habit Tracker is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your
+  ~ option) any later version.
+  ~
+  ~ Loop Habit Tracker is distributed in the hope that it will be useful, but
+  ~ WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+  ~ or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  ~ more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along
+  ~ with this program. If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:key="webdavCredentialsCategory"
+        android:title="@string/nextcloud_webdav_credentials">
+
+        <EditTextPreference
+            android:key="webdav_url"
+            android:title="@string/nextcloud_webdav_url"
+            android:summary="@string/nextcloud_webdav_url_summary"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="webdav_username"
+            android:title="@string/nextcloud_webdav_username"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="webdav_password"
+            android:title="@string/nextcloud_webdav_password"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="webdav_allow_self_signed"
+            android:defaultValue="false"
+            android:title="@string/nextcloud_webdav_allow_self_signed"
+            android:summary="@string/nextcloud_webdav_allow_self_signed_summary"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="webdavSyncCategory"
+        android:title="@string/nextcloud_webdav_sync">
+
+        <ListPreference
+            android:key="webdav_sync_mode"
+            android:title="@string/nextcloud_webdav_sync_mode"
+            android:entries="@array/webdav_sync_mode_entries"
+            android:entryValues="@array/webdav_sync_mode_values"
+            android:defaultValue="manual"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="webdav_keep_last_n"
+            android:title="@string/nextcloud_webdav_keep_last_n"
+            android:summary="@string/nextcloud_webdav_keep_last_n_summary"
+            android:defaultValue="10"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="webdavActionsCategory"
+        android:title="@string/nextcloud_webdav_actions">
+
+        <Preference
+            android:key="webdav_test_connection"
+            android:title="@string/nextcloud_webdav_test_connection"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="webdav_sync_now"
+            android:title="@string/nextcloud_webdav_sync_now"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="webdav_list_backups"
+            android:title="@string/nextcloud_webdav_list_backups"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="webdavDebugCategory"
+        android:title="@string/nextcloud_webdav_debug">
+
+        <SwitchPreferenceCompat
+            android:key="webdav_allow_http_local"
+            android:defaultValue="false"
+            android:title="@string/nextcloud_webdav_allow_http_local"
+            android:summary="@string/nextcloud_webdav_allow_http_local_summary"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="webdav_last_sync_log"
+            android:title="@string/nextcloud_webdav_last_sync_log"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

@@ -145,6 +145,19 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+            android:key="backupSyncCategory"
+            android:title="@string/backup_and_sync">
+
+        <Preference
+                android:key="nextcloudWebdav"
+                android:title="@string/nextcloud_webdav"
+                android:summary="@string/nextcloud_webdav_summary"
+                android:fragment="org.isoron.uhabits.activities.settings.WebDavSettingsFragment"
+                app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
             android:key="pref_key_debug"
             android:title="@string/troubleshooting">
 
