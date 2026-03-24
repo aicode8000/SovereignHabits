@@ -23,8 +23,11 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.recyclerview.widget.RecyclerView
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
@@ -39,6 +42,7 @@ import kotlinx.coroutines.withContext
 import org.isoron.uhabits.BuildConfig
 import org.isoron.uhabits.R
 import org.isoron.uhabits.activities.habits.list.ListHabitsActivity
+import org.isoron.uhabits.utils.applyBottomInset
 import org.isoron.uhabits.utils.StyledResources
 import org.isoron.uhabits.utils.showMessage
 import org.isoron.uhabits.webdav.WebDavBackupFile
@@ -70,6 +74,15 @@ class WebDavSettingsFragment : PreferenceFragmentCompat() {
         val sr = StyledResources(requireContext())
         view.setBackgroundColor(sr.getColor(R.attr.contrast0))
         super.onViewCreated(view, savedInstanceState)
+    }
+
+    override fun onCreateRecyclerView(
+        inflater: LayoutInflater?,
+        parent: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): RecyclerView? {
+        return super.onCreateRecyclerView(inflater, parent, savedInstanceState)
+            .also { it?.applyBottomInset() }
     }
 
     override fun onResume() {
