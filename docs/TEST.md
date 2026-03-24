@@ -24,3 +24,15 @@ Note that instrumented tests are designed to run on a clean install, inside an e
 - All animations must be manually disabled.
 
 If there are failing view tests (that is, if some custom views do not render exactly like the prerendered images we have), then both the actual and expected images will be automatically downloaded from the device to the folder `uhabits-android/build/outputs`. After verifying the differences, if you feel that the actual images are actually fine and should replace the prerendered ones, then run `./build.sh android-accept-images`.
+
+## WebDAV integration test plan (manual)
+
+1. Set up a Nextcloud account and create a dedicated folder for backups.
+2. Create an app password in Nextcloud and note the WebDAV folder URL.
+3. In the app: `Settings -> Backup & Sync -> Nextcloud WebDAV`.
+4. Enter the HTTPS folder URL, username, and app password. Leave "Allow self-signed" off unless you control the cert.
+5. Tap `Test connection` and confirm success.
+6. Tap `Sync now` and verify a file named `sovereignhabits-backup-YYYYMMDD-HHMM.db` appears in the WebDAV folder.
+7. Tap `List backups (remote) + Restore`, pick a backup, confirm restore, and verify the app restarts with restored data.
+8. Set `Keep last N backups` to a small value (e.g. 2), run `Sync now` multiple times, and verify older remote backups are deleted.
+9. Set sync mode to `Daily` or `Weekly`, wait for the next scheduled run, and confirm another backup appears remotely.
