@@ -114,6 +114,12 @@ dependencies {
     testImplementation(libs.okhttp)
 }
 
+tasks.withType<Test>().configureEach {
+    if (name != "webdavIntegrationTest") {
+        exclude("**/WebDavJvmIntegrationTest.class")
+    }
+}
+
 tasks.register<Test>("webdavIntegrationTest") {
     description = "Runs the WebDAV JVM integration test. Uses WEBDAV_URL/WEBDAV_USER/WEBDAV_PASS if set."
     group = "verification"

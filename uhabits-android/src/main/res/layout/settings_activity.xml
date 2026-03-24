@@ -31,12 +31,10 @@
         app:popupTheme="?toolbarPopupTheme"
         style="@style/Toolbar"/>
 
-    <fragment
+    <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment"
-        android:name="org.isoron.uhabits.activities.settings.SettingsFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_gravity="center"
         android:layout_below="@id/toolbar"/>
 
 </RelativeLayout>

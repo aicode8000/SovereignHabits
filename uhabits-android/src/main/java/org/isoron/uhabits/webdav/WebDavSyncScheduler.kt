@@ -22,6 +22,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 
 object WebDavSyncScheduler {
     fun schedule(context: Context, mode: WebDavSyncMode) {
@@ -37,7 +38,11 @@ object WebDavSyncScheduler {
             WebDavSyncMode.MANUAL -> DAY_MS
         }
         val triggerAt = System.currentTimeMillis() + delayMs
-        manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, intent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !manager.canScheduleExactAlarms()) {
+            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, intent)
+        } else {
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, intent)
+        }
     }
 
     fun scheduleFromSettings(context: Context) {

@@ -50,6 +50,12 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         binding.root.applyRootViewInsets()
         setContentView(binding.root)
 
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment, SettingsFragment())
+                .commit()
+        }
+
         supportFragmentManager.addOnBackStackChangedListener { updateToolbarForBackStack() }
         updateToolbarForBackStack()
     }

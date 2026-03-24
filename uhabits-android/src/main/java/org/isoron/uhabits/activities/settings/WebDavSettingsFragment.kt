@@ -385,15 +385,26 @@ class WebDavSettingsFragment : PreferenceFragmentCompat() {
     class PasteEditTextPreferenceDialogFragment : EditTextPreferenceDialogFragmentCompat() {
         override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
             super.onPrepareDialogBuilder(builder)
-            builder.setNeutralButton(R.string.paste) { _, _ ->
-                val clipboard = context?.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                val clip = clipboard?.primaryClip
-                val text = clip?.getItemAt(0)?.coerceToText(context)?.toString() ?: return@setNeutralButton
-                val field = dialog?.findViewById<android.widget.EditText>(android.R.id.edit)
-                field?.setText(text)
-                field?.setSelection(text.length)
-                clipboard.setPrimaryClip(ClipData.newPlainText("", text))
-            }
+            // Déclare le bouton ici pour qu'il soit créé, mais le listener
+            // est posé dans onStart() — AlertDialog ferme le dialogue avant
+            // d'exécuter le lambda de setNeutralButton, rendant dialog/field null.
+            builder.setNeutralButton(R.string.paste, null)
+        }
+
+        override fun onStart() {
+            super.onStart()
+            (dialog as? AlertDialog)?.getButton(AlertDialog.BUTTON_NEUTRAL)
+                ?.setOnClickListener {
+                    val clipboard = context?.getSystemService(Context.CLIPBOARD_SERVICE)
+                        as? ClipboardManager ?: return@setOnClickListener
+                    val text = clipboard.primaryClip
+                        ?.getItemAt(0)?.coerceToText(context)?.toString()
+                        ?: return@setOnClickListener
+                    val field = dialog?.findViewById<android.widget.EditText>(android.R.id.edit)
+                        ?: return@setOnClickListener
+                    field.setText(text)
+                    field.setSelection(text.length)
+                }
         }
 
         companion object {

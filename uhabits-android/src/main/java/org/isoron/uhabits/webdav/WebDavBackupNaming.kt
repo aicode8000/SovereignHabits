@@ -27,19 +27,20 @@ import java.util.TimeZone
 object WebDavBackupNaming {
     private const val PREFIX = "sovereignhabits-backup-"
     private val pattern = Regex("^${PREFIX}(\\d{8})-(\\d{4})\\.(db|sqlite)$")
-    private val dateFormat = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).apply {
+
+    private fun newDateFormat() = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).apply {
         timeZone = TimeZone.getTimeZone("UTC")
     }
 
     fun buildFilename(now: Date = Date()): String {
-        val stamp = dateFormat.format(now)
+        val stamp = newDateFormat().format(now)
         return "${PREFIX}${stamp}.db"
     }
 
     fun parse(filename: String): WebDavBackupFile? {
         val match = pattern.matchEntire(filename) ?: return null
         val timestamp = try {
-            dateFormat.parse("${match.groupValues[1]}-${match.groupValues[2]}")?.time
+            newDateFormat().parse("${match.groupValues[1]}-${match.groupValues[2]}")?.time
         } catch (e: ParseException) {
             null
         } ?: return null

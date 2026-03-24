@@ -87,8 +87,6 @@ androidTest = [
     "espresso-contrib",
     "espresso-core",
     "junit",
-    "ktor-client-mock",
-    "ktor-jackson",
     "mockito-kotlin",
     "rules",
     "uiautomator"
